@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+    <head>
+        <title>Create new account</title>
+    </head>
+    <body>
+		<h1>Registration form</h1>
+		<form th:action="@{/register}" th:object="${registrationDto}" method="post">
+			<div>
+		        <label> User Name :
+		            <input type="text" th:field="*{username}" />
+				</label>
+				<p style="color:Tomato;" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></p>
+		    </div>
+		    <div>
+		        <label>Password:
+		        	<input type="password" th:field="*{password}" />
+				</label>
+				<p style="color:Tomato;" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+		    </div>
+		    <div>
+		        <input type="submit" value="Register"/>
+		    </div>
+		</form>
+    </body>
+</html>

@@ -1,0 +1,26 @@
+<!Doctype html>
+<html lang=en xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Landing page</title>
+</head>
+<body>
+	<h1>List of all fixes</h1>
+	<table border="1">
+	     <tr>
+	       <th>servicer</th>
+	       <th>model</th>
+	       <th>start_date</th>
+		   <th>end_date</th>
+		   <th>billable hours</th>
+	     </tr>
+	     <tr th:each="fix : ${fixList}">
+	       <td th:text="${fix.servicer}"></td>
+	       <td th:text="${fix.model}"></td>
+	       <td th:text="${fix.start_date}"></td>
+		   <td th:text="${fix.end_date}"></td>
+		   <td th:text="${fix.work_hours}"></td>
+	     </tr>
+	   </table>
+</body>	
+</html>
